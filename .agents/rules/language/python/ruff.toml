@@ -10,7 +10,7 @@
 #   [准官方] PSF 推荐或 PyPA 标准工具
 #   [行业标准] 广泛采用的社区规范（如 Google、Airbnb 风格指南）
 
-target-version = "py311"
+target-version = "py312"
 line-length = 88  # PEP 8 推荐 79，工程实践常用 88(black默认) 或 100
 
 # ruff 默认读取 .gitignore，自动排除 venv、build、dist 等目录
@@ -35,7 +35,6 @@ select = [
 
 # 忽略的规则
 ignore = [
-    "E501",   # line too long - 由 formatter 或团队约定处理
     "SIM108", # if-else-block-instead-of-if-exp - 项目禁止复杂三元表达式
 ]
 
