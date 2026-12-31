@@ -19,8 +19,9 @@
 
 ## 项目路径的远近
 
-- 判断项目依赖时看它最终解析到的位置。相对路径、项目路径别名和工作区包名都按实际目录归类。
-- 先引入需要向上跨越更多目录的依赖，例如 `../../` 在 `../` 之前。向上跨越的层数相同时，先引入还需要向下进入更多层目录的依赖。当前目录下的子目录依赖因此也排在同目录文件之前。
+- 除语言、运行环境或构建工具明确要求使用相对路径的特殊情况外，项目内依赖统一从当前项目根目录导入，同目录文件也遵守此规则。不得使用 `../`、`./` 或其他语言中等效的相对导入写法。
+- 按依赖实际所在目录判断远近。使用路径别名或工作区包名时，先解析到实际目录再排序。
+- 先引入从当前目录出发需要向上跨越更多层级的依赖。向上层数相同时，先引入向下进入层级更多的依赖。例如，当前文件位于 `src/features/search/` 时，依次引入 `src/config/`、`src/features/shared/`、`src/features/search/panels/` 中的依赖，最后引入同目录依赖。
 - 仅导入类型的语句按依赖来源归入对应组。依赖初始化或样式覆盖确实要求固定顺序时，在文件顶部的导入区内保留必要顺序，并在相邻注释中说明原因。
 
 ## 示例
@@ -32,10 +33,10 @@
 
 #include <curl/curl.h>
 
-#include "../../core/config.h"
-#include "../shared/log.h"
+#include "src/core/config.h"
+#include "src/features/shared/log.h"
 
-#include "view.h"
+#include "src/features/search/view.h"
 ```
 
 ### Python
@@ -45,11 +46,11 @@ from pathlib import Path
 
 import requests
 
-from ...config import app_config
-from ..shared import format_path
-from .panels import search
+from src.config import app_config
+from src.features.shared import format_path
+from src.features.search.panels import search
 
-from .labels import format_label
+from src.features.search.labels import format_label
 ```
 
 ### JSX / TSX
@@ -59,9 +60,9 @@ import { readFile } from "node:fs/promises";
 
 import { useState } from "react";
 
-import type { AppConfig } from "../../config/AppConfig";
-import { Container } from "../Container";
-import { Panel } from "./panels/Panel";
+import type { AppConfig } from "src/config/AppConfig";
+import { Container } from "src/features/Container";
+import { Panel } from "src/features/search/panels/Panel";
 
-import { formatLabel } from "./formatLabel";
+import { formatLabel } from "src/features/search/formatLabel";
 ```
